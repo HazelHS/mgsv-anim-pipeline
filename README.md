@@ -21,7 +21,18 @@ It's made for **modding**: retargeting, studying, or reusing Snake's motion in y
 
 **How it was made, for transparency:** this isn't a "clean room" reimplementation in the strict legal sense. FoxBatch links against FoxBrowser's libraries instead of reimplementing the Fox Engine formats, and FoxBrowser's binaries were inspected (decompiled) to learn which of its classes to call. No FoxBrowser code was copied into this project.
 
-**Not affiliated with or endorsed by Konami, Kojima Productions, or FoxBrowser's author.** *Metal Gear Solid* and *The Phantom Pain* are trademarks of Konami Digital Entertainment. The animations you export are Konami's copyrighted assets. Use them for personal and modding purposes in line with the game's terms and your local law, and **don't redistribute the exported files**. Check FoxBrowser's own permissions on its Nexus page before using it in any project.
+**Not affiliated with or endorsed by Konami or Kojima Productions.** *Metal Gear Solid* and *The Phantom Pain* are trademarks of Konami Digital Entertainment. The animations you export are Konami's copyrighted assets. Use them for personal and modding purposes in line with the game's terms and your local law, and **don't redistribute the exported files**.
+
+## FoxBrowser is required (and isn't part of this project)
+
+This pipeline **needs FoxBrowser's binaries to work**. It uses FoxBrowser's command line and libraries to read the game's archives and to solve the animation rig. Download FoxBrowser yourself from its official page:
+
+**https://www.nexusmods.com/metalgearsolidvtpp/mods/2531**
+
+- **FoxBrowser and its author aren't associated with this project** and don't endorse it. Report problems with this pipeline here, not to FoxBrowser's author.
+- **FoxBrowser isn't included or redistributed here, in any form.** Its page doesn't allow uploading it to other sites, so get it only from the link above.
+- **This project doesn't modify, convert or fork FoxBrowser.** Your copy is used as-is: its libraries are read from your `FoxBrowser.exe` into a temporary folder for the duration of the run, and that folder is deleted afterwards.
+- FoxBrowser's own distribution permissions are on its Nexus page. They require permission from its author before modifying its files, using its assets, or creating forks or alternative versions of it, and they don't allow using its assets in paid mods. Respect them in anything you build with this pipeline.
 
 ---
 
@@ -44,7 +55,7 @@ Your answers are saved in `settings.txt` and offered as defaults next time.
 |---|---|
 | Windows 10/11 (64-bit) | PowerShell 5.1 (built in) |
 | **MGSV: The Phantom Pain** (Steam, PC) | A normal install; nothing is modified. Data is only read. |
-| **FoxBrowser** | MGSV asset browser (Nexus Mods, MGSV:TPP mod 2531). Tested with the 2026-08-07 build. The pipeline uses its archive reader and animation code. |
+| **FoxBrowser** | **Required.** MGSV asset browser by a third-party author: https://www.nexusmods.com/metalgearsolidvtpp/mods/2531. Not part of or associated with this project. Tested with the 2026-08-07 build. The pipeline uses its archive reader and animation code. |
 | **Blender 4.2 or newer** | Tested with 4.5. Used headless (no window opens). |
 | **.NET 10 runtime (x64)** | Needed to run FoxBatch. Get it at https://dotnet.microsoft.com/download/dotnet/10.0 (".NET Runtime"). |
 | Microsoft Visual C++ Redistributable (x64) | Usually already installed. Needed by one of FoxBrowser's libraries. |
@@ -150,6 +161,7 @@ FoxBatch can also be run on its own: `FoxBatch --model <fmdl> --frig <frig> --fr
 ```
 Run_MGSV_Anim_Pipeline.bat        start here
 README.md                         this file
+LICENSE                           MIT License (this project's own code only)
 tools\pipeline.ps1                the pipeline (steps 1–6)
 tools\detect.ps1                  finds defaults for the questions
 tools\foxbatch\                   prebuilt FoxBatch, release zip only (FoxBrowser's libraries are added at run time)
@@ -163,4 +175,5 @@ tools\qa\                         optional checking scripts
 - The exported animations are Konami's assets, extracted from your own copy of the game. Use them for personal and modding purposes only, and don't redistribute them.
 - FoxBrowser is a third-party tool by its own author. This project doesn't include it; it uses your copy at run time.
 - Ground Zeroes is not handled (TPP only).
+- **License:** the scripts and FoxBatch source in this project are released under the **MIT License** (see `LICENSE`), the usual choice for tools like this. The license covers only this project's own code. It grants no rights to the game's data, to the animations you export, or to FoxBrowser.
 - If you contribute, never commit game files, exported animations, FoxBrowser files, or `settings.txt` (it holds your local paths). `.gitignore` blocks these.
