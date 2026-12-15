@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    FoxBatch source. You only need this to REBUILD FoxBatch; the pipeline ships a prebuilt copy in ..\foxbatch.
+    Build (needs a .NET SDK that can target net10.0):
+      1. Unpack FoxBrowser's libraries into a folder, e.g. run the pipeline once with -KeepIntermediate and use
+         <output>\_pipeline_work\foxbatch, or point FoxLibs at any folder holding FoxBrowser.Core.dll etc.
+      2. dotnet build -c Release -p:FoxLibs="C:\path\to\unpacked\dlls"
+      3. Copy ONLY bin\Release\net10.0\FoxBatch.{dll,exe,runtimeconfig.json,deps.json} into ..\foxbatch
+         (the build also copies FoxBrowser's DLLs into bin: never redistribute those; the pipeline unpacks them from the user's own FoxBrowser.exe)
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>13.0</LangVersion>
+    <RootNamespace>FoxBatch</RootNamespace>
+    <AssemblyName>FoxBatch</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <FoxLibs Condition="'$(FoxLibs)' == ''">..\..\_foxlibs</FoxLibs>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="FoxBrowser.Core"><HintPath>$(FoxLibs)\FoxBrowser.Core.dll</HintPath></Reference>
+    <Reference Include="FoxBrowser.Native"><HintPath>$(FoxLibs)\FoxBrowser.Native.dll</HintPath></Reference>
+    <Reference Include="MgsvModBldr.Tools.Mtar"><HintPath>$(FoxLibs)\MgsvModBldr.Tools.Mtar.dll</HintPath></Reference>
+    <Reference Include="MgsvModBldr.Tools.Fox"><HintPath>$(FoxLibs)\MgsvModBldr.Tools.Fox.dll</HintPath></Reference>
+    <Reference Include="MgsvModBldr.Tools.GameHashing"><HintPath>$(FoxLibs)\MgsvModBldr.Tools.GameHashing.dll</HintPath></Reference>
+    <Reference Include="Vortice.Mathematics"><HintPath>$(FoxLibs)\Vortice.Mathematics.dll</HintPath></Reference>
+    <Reference Include="SharpGen.Runtime"><HintPath>$(FoxLibs)\SharpGen.Runtime.dll</HintPath></Reference>
+  </ItemGroup>
+
+</Project>

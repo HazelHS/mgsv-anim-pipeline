@@ -1,0 +1,29 @@
+# Local answers (contain your paths)
+settings.txt
+# Build output and prebuilt binaries (the prebuilt FoxBatch is published in the release zip only)
+bin/
+obj/
+tools/foxbatch/
+*.dll
+*.exe
+*.pdb
+# Never commit game data, FoxBrowser files, or exported animations
+*.dat
+*.fpk
+*.fpkd
+*.fmdl
+*.frig
+*.frdv
+*.mtar
+*.gani
+*.ftex
+*.ftexs
+*.fbx
+*.glb
+*.gltf
+*.root.json
+manifest.csv
+dict/
+_pipeline_work/
+logs/
+*.zip
